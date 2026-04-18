@@ -1,0 +1,847 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Stitchers of San Quentin</title>
+  <meta name="description" content="A fabric arts program run by civilian and incarcerated staff of the San Quentin Library. Learn about the program and how you can help." />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..900,0..100;1,9..144,300..900,0..100&family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,300..700&display=swap" rel="stylesheet">
+
+  <style>
+    /* ============================================
+       THREAD PALETTE — colors named after the
+       Silk & Ivory threads on the KC wish list
+       ============================================ */
+    :root {
+      --paper:     #F2EADB;   /* unbleached linen */
+      --paper-2:   #E8DDC6;
+      --ink:       #1C1A17;
+      --ink-soft:  #433E36;
+      --claret:    #8C2F3F;   /* Silk & Ivory 132 */
+      --emerald:   #2D5F3F;   /* Silk & Ivory 025 */
+      --marigold:  #C8932C;   /* Silk & Ivory 115 */
+      --cornflower:#2C3E5C;   /* Silk & Ivory 102 */
+      --walnut:    #6B4A2F;   /* Silk & Ivory 250 */
+
+      --max: 1180px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: 'Newsreader', Georgia, serif;
+      font-size: 19px;
+      line-height: 1.55;
+      font-weight: 400;
+      -webkit-font-smoothing: antialiased;
+      /* subtle paper grain */
+      background-image:
+        radial-gradient(circle at 20% 10%, rgba(107,74,47,0.035) 0%, transparent 40%),
+        radial-gradient(circle at 80% 70%, rgba(44,62,92,0.03) 0%, transparent 45%);
+    }
+
+    a { color: var(--claret); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+    a:hover { color: var(--ink); }
+
+    .wrap { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
+
+    /* ============================================
+       NAV — small, minimal
+       ============================================ */
+    nav.top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 22px 24px;
+      max-width: var(--max);
+      margin: 0 auto;
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: 14px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+    nav.top .brand {
+      font-weight: 600;
+      font-variation-settings: "SOFT" 50;
+    }
+    nav.top .links a {
+      color: var(--ink-soft);
+      text-decoration: none;
+      margin-left: 22px;
+    }
+    nav.top .links a:hover { color: var(--claret); }
+    @media (max-width: 620px) {
+      nav.top .links { display: none; }
+    }
+
+    /* ============================================
+       HERO
+       ============================================ */
+    header.hero {
+      padding: 30px 0 70px;
+      border-bottom: 1px solid rgba(28,26,23,0.12);
+    }
+    .eyebrow {
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: 13px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--claret);
+      font-weight: 600;
+      margin-bottom: 24px;
+    }
+    h1.title {
+      font-family: 'Fraunces', Georgia, serif;
+      font-variation-settings: "SOFT" 50, "opsz" 144;
+      font-size: clamp(48px, 9vw, 118px);
+      line-height: 0.92;
+      letter-spacing: -0.02em;
+      font-weight: 500;
+      margin: 0 0 28px;
+      color: var(--ink);
+    }
+    h1.title em {
+      font-style: italic;
+      color: var(--claret);
+      font-weight: 400;
+    }
+    .hero-lede {
+      max-width: 640px;
+      font-size: clamp(19px, 2.1vw, 23px);
+      line-height: 1.5;
+      color: var(--ink-soft);
+      margin-bottom: 36px;
+    }
+    .cta-row {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      display: inline-block;
+      padding: 16px 28px;
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: 15px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-weight: 500;
+      text-decoration: none;
+      border: 1px solid var(--ink);
+      border-radius: 0;
+      transition: all 0.2s ease;
+      cursor: pointer;
+    }
+    .btn.primary {
+      background: var(--ink);
+      color: var(--paper);
+    }
+    .btn.primary:hover {
+      background: var(--claret);
+      border-color: var(--claret);
+      color: var(--paper);
+    }
+    .btn.ghost {
+      background: transparent;
+      color: var(--ink);
+    }
+    .btn.ghost:hover {
+      background: var(--ink);
+      color: var(--paper);
+    }
+
+    .hero-img {
+      margin-top: 64px;
+      aspect-ratio: 16 / 9;
+      background: var(--paper-2);
+      border: 1px solid rgba(28,26,23,0.15);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .hero-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 35%;
+      display: block;
+    }
+
+    .photo-credit {
+      font-family: 'Fraunces', serif;
+      font-style: italic;
+      font-size: 13px;
+      color: var(--ink-soft);
+      margin-top: 10px;
+      text-align: right;
+    }
+
+    /* ============================================
+       STITCHED DIVIDER
+       ============================================ */
+    .stitch-divider {
+      display: block;
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 40px 24px;
+    }
+    .stitch-divider svg { display: block; width: 100%; height: 24px; }
+
+    /* ============================================
+       SECTIONS
+       ============================================ */
+    section { padding: 60px 0; }
+    .section-head {
+      display: grid;
+      grid-template-columns: 1fr 3fr;
+      gap: 40px;
+      margin-bottom: 48px;
+      align-items: baseline;
+    }
+    @media (max-width: 760px) {
+      .section-head { grid-template-columns: 1fr; gap: 16px; }
+    }
+    .section-num {
+      font-family: 'Fraunces', serif;
+      font-style: italic;
+      font-size: 15px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--claret);
+    }
+    h2 {
+      font-family: 'Fraunces', Georgia, serif;
+      font-variation-settings: "SOFT" 30, "opsz" 96;
+      font-size: clamp(36px, 5.5vw, 64px);
+      line-height: 1.02;
+      letter-spacing: -0.015em;
+      font-weight: 500;
+      margin: 0;
+      color: var(--ink);
+    }
+
+    /* Two-column editorial text */
+    .two-col {
+      column-count: 2;
+      column-gap: 48px;
+      column-rule: 1px solid rgba(28,26,23,0.1);
+    }
+    @media (max-width: 760px) {
+      .two-col { column-count: 1; column-rule: none; }
+    }
+    .two-col p { margin: 0 0 1em; break-inside: avoid-column; }
+
+    .drop-cap::first-letter {
+      font-family: 'Fraunces', serif;
+      font-weight: 600;
+      font-size: 5.4em;
+      line-height: 0.85;
+      float: left;
+      padding: 6px 12px 0 0;
+      color: var(--claret);
+    }
+
+    /* ============================================
+       PULL QUOTE
+       ============================================ */
+    .pull-quote {
+      background: var(--ink);
+      color: var(--paper);
+      padding: 90px 0;
+      margin: 30px 0;
+      position: relative;
+    }
+    .pull-quote::before, .pull-quote::after {
+      content: '';
+      position: absolute;
+      left: 0; right: 0;
+      height: 14px;
+      background-image: repeating-linear-gradient(
+        90deg,
+        var(--marigold) 0 14px,
+        transparent 14px 24px
+      );
+    }
+    .pull-quote::before { top: 0; }
+    .pull-quote::after  { bottom: 0; }
+    .pull-quote blockquote {
+      margin: 0;
+      max-width: 900px;
+      padding: 0 24px;
+      margin-left: auto;
+      margin-right: auto;
+      text-align: center;
+    }
+    .pull-quote .q-mark {
+      font-family: 'Fraunces', serif;
+      font-size: 100px;
+      line-height: 1;
+      color: var(--marigold);
+      margin-bottom: 0;
+      font-style: italic;
+    }
+    .pull-quote p {
+      font-family: 'Fraunces', serif;
+      font-variation-settings: "SOFT" 80, "opsz" 96;
+      font-style: italic;
+      font-weight: 400;
+      font-size: clamp(24px, 3.4vw, 38px);
+      line-height: 1.25;
+      margin: 0 0 32px;
+    }
+    .pull-quote cite {
+      font-family: 'Fraunces', serif;
+      font-style: normal;
+      font-size: 13px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--marigold);
+    }
+
+    /* ============================================
+       LEARNING JOURNEY STEPS
+       ============================================ */
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1px;
+      background: rgba(28,26,23,0.15);
+      border: 1px solid rgba(28,26,23,0.15);
+    }
+    @media (max-width: 860px) { .steps { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 480px) { .steps { grid-template-columns: 1fr; } }
+
+    .step {
+      background: var(--paper);
+      padding: 32px 26px 36px;
+      position: relative;
+    }
+    .step-num {
+      font-family: 'Fraunces', serif;
+      font-style: italic;
+      font-size: 14px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--claret);
+      margin-bottom: 16px;
+    }
+    .step-title {
+      font-family: 'Fraunces', serif;
+      font-variation-settings: "SOFT" 50;
+      font-size: 24px;
+      line-height: 1.1;
+      font-weight: 500;
+      margin: 0 0 12px;
+    }
+    .step p { font-size: 16px; color: var(--ink-soft); line-height: 1.5; margin: 0; }
+
+    /* ============================================
+       LEGACY (Mary / Rosie)
+       ============================================ */
+    .legacy {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+    }
+    @media (max-width: 760px) { .legacy { grid-template-columns: 1fr; gap: 36px; } }
+    .legacy-item h3 {
+      font-family: 'Fraunces', serif;
+      font-variation-settings: "SOFT" 50;
+      font-size: 28px;
+      line-height: 1.1;
+      margin: 0 0 8px;
+      font-weight: 500;
+    }
+    .legacy-item .years {
+      font-family: 'Fraunces', serif;
+      font-style: italic;
+      font-size: 14px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+      margin-bottom: 18px;
+    }
+
+    /* ============================================
+       GALLERY
+       ============================================ */
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+    @media (max-width: 720px) { .gallery { grid-template-columns: repeat(2, 1fr); } }
+    .gal-tile {
+      aspect-ratio: 1 / 1;
+      background: var(--paper-2);
+      border: 1px solid rgba(28,26,23,0.12);
+      position: relative;
+      overflow: hidden;
+    }
+    .gal-tile img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.6s ease;
+    }
+    .gal-tile:hover img { transform: scale(1.04); }
+    /* Feature the 4-panel needlepoint shot wider — it's the most visually striking */
+    @media (min-width: 721px) {
+      .gal-tile:first-child {
+        grid-column: span 2;
+        aspect-ratio: 2 / 1;
+      }
+    }
+
+    /* ============================================
+       HELP CARDS
+       ============================================ */
+    .help-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    @media (max-width: 860px) { .help-grid { grid-template-columns: 1fr; } }
+
+    .card {
+      background: var(--paper);
+      border: 1px solid var(--ink);
+      padding: 36px 30px 32px;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+    .card::before {
+      content: '';
+      position: absolute;
+      top: -1px; left: -1px; right: -1px;
+      height: 6px;
+      background: var(--claret);
+    }
+    .card:nth-child(2)::before { background: var(--emerald); }
+    .card:nth-child(3)::before { background: var(--marigold); }
+
+    .card h3 {
+      font-family: 'Fraunces', serif;
+      font-variation-settings: "SOFT" 50;
+      font-size: 26px;
+      line-height: 1.1;
+      margin: 0 0 12px;
+      font-weight: 500;
+    }
+    .card p {
+      font-size: 16px;
+      color: var(--ink-soft);
+      line-height: 1.5;
+      margin: 0 0 24px;
+      flex: 1;
+    }
+    .card .btn {
+      align-self: flex-start;
+      font-size: 13px;
+      padding: 12px 20px;
+    }
+
+    /* ============================================
+       MAIL BLOCK
+       ============================================ */
+    .mail-block {
+      background: var(--paper-2);
+      padding: 50px 36px;
+      margin-top: 50px;
+      border: 1px solid rgba(28,26,23,0.15);
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 48px;
+      align-items: start;
+    }
+    @media (max-width: 760px) { .mail-block { grid-template-columns: 1fr; gap: 28px; } }
+
+    .mail-block h3 {
+      font-family: 'Fraunces', serif;
+      font-variation-settings: "SOFT" 50;
+      font-size: 30px;
+      line-height: 1.05;
+      margin: 0 0 16px;
+      font-weight: 500;
+    }
+    .mail-address {
+      font-family: 'Fraunces', serif;
+      font-style: italic;
+      font-size: 18px;
+      line-height: 1.5;
+      color: var(--ink);
+      margin: 16px 0 0;
+    }
+    .wishlist-details dt {
+      font-family: 'Fraunces', serif;
+      font-weight: 600;
+      font-size: 15px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--claret);
+      margin-top: 18px;
+    }
+    .wishlist-details dt:first-child { margin-top: 0; }
+    .wishlist-details dd {
+      margin: 4px 0 0;
+      font-size: 16px;
+      color: var(--ink-soft);
+      line-height: 1.5;
+    }
+
+    /* ============================================
+       FOOTER
+       ============================================ */
+    footer {
+      background: var(--ink);
+      color: var(--paper);
+      padding: 70px 0 40px;
+      margin-top: 80px;
+    }
+    footer .wrap {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 40px;
+    }
+    @media (max-width: 720px) {
+      footer .wrap { grid-template-columns: 1fr; gap: 28px; }
+    }
+    footer h4 {
+      font-family: 'Fraunces', serif;
+      font-size: 15px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--marigold);
+      margin: 0 0 14px;
+      font-weight: 500;
+    }
+    footer p, footer a {
+      font-size: 15px;
+      line-height: 1.5;
+      color: var(--paper);
+      opacity: 0.85;
+    }
+    footer a { text-decoration: underline; text-decoration-color: var(--marigold); }
+    footer a:hover { color: var(--marigold); opacity: 1; }
+    footer .tagline {
+      font-family: 'Fraunces', serif;
+      font-style: italic;
+      font-size: 20px;
+      line-height: 1.3;
+      opacity: 0.95;
+    }
+    .colophon {
+      max-width: var(--max);
+      margin: 50px auto 0;
+      padding: 20px 24px 0;
+      border-top: 1px solid rgba(242,234,219,0.15);
+      font-family: 'Fraunces', serif;
+      font-style: italic;
+      font-size: 13px;
+      color: var(--paper);
+      opacity: 0.6;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- =================== NAV =================== -->
+  <nav class="top">
+    <div class="brand">Stitchers of San Quentin</div>
+    <div class="links">
+      <a href="#program">The Program</a>
+      <a href="#journey">How It Works</a>
+      <a href="#help">Help</a>
+    </div>
+  </nav>
+
+  <!-- =================== HERO =================== -->
+  <header class="hero">
+    <div class="wrap">
+      <div class="eyebrow">A Program of the San Quentin Library</div>
+      <h1 class="title">Every stitch is <em>handmade</em> and personalized.</h1>
+      <p class="hero-lede">
+        Inside San Quentin, a small group of library staff and incarcerated facilitators
+        are teaching needlepoint, embroidery, crochet, and knitting to a waitlist of
+        more than two hundred men. What they make, they give away.
+      </p>
+      <div class="cta-row">
+        <a href="#help" class="btn primary">Support the Stitchers</a>
+        <a href="#program" class="btn ghost">Read About the Program</a>
+      </div>
+
+      <!-- Hero photo: Salvador Joaquin / SQTV, from San Quentin News -->
+      <div class="hero-img">
+        <img src="images/class-photo.jpg" alt="A resident of San Quentin State Prison focused on a needlepoint project during a library class." />
+      </div>
+      <p class="photo-credit">Photo: Salvador Joaquin / SQTV</p>
+    </div>
+  </header>
+
+  <!-- =================== DIVIDER =================== -->
+  <div class="stitch-divider" aria-hidden="true">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 20" preserveAspectRatio="none">
+      <path d="M0 10 L1000 10" stroke="#1C1A17" stroke-width="1.5" stroke-dasharray="10 8" stroke-linecap="round"/>
+    </svg>
+  </div>
+
+  <!-- =================== PROGRAM =================== -->
+  <section id="program">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="section-num">Ch. 01 — The Program</div>
+        <h2>Channeling energy into something positive and rewarding.</h2>
+      </div>
+
+      <div class="two-col">
+        <p class="drop-cap">
+          The Stitchers of San Quentin is a fabric arts program founded and run by civilian
+          and incarcerated staff of the San Quentin Library, sponsored by the Friends
+          of the San Quentin Prison Library. More than seventy residents are active
+          participants, with a waitlist of more than three hundred men.
+        </p>
+        <p>
+          The program grew out of a simpler idea. Before needlepoint, librarians and
+          incarcerated staff were already offering crafts to patrons — most memorably,
+          handmade Mothers' Day cards that participants created and mailed home.
+          The response made clear how much appetite there was for this kind of work.
+        </p>
+        <p>
+          Resident and library worker Ronell "Rauch" Draper spearheaded the idea of
+          starting craft classes. Funding support came from the Friends of the
+          San Quentin Library, a recently formed nonprofit. In July 2023, the first
+          needlepoint class began.
+        </p>
+        <p>
+          New stitchers learn the continental stitch on a mesh doodle pad. Once they
+          can handle the basics, their first project is to needlepoint a cover for an
+          eyeglasses case — personalized with assorted colors of thread, their name,
+          or their initials. Participants take finished projects back to their living
+          quarters, where they keep working. The needlepoint class meets every Friday
+          at 8:30 a.m. in the library. Drop-ins are welcome.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- =================== PULL QUOTE =================== -->
+  <aside class="pull-quote">
+    <blockquote>
+      <div class="q-mark">"</div>
+      <p>
+        What's nice about needlepoint is that it is very meditative. You can make your own design or copy patterns. Sometimes it takes a lot of patience, yet it is much simpler than knitting. What's rewarding is the finished product — something you can keep or give away as a gift. Everything you stitch is handmade and personalized. I still have things from my grandmother.
+      </p>
+      <cite>— Charlotte Sanders, Librarian</cite>
+    </blockquote>
+  </aside>
+
+  <!-- =================== JOURNEY =================== -->
+  <section id="journey">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="section-num">Ch. 02 — How It Works</div>
+        <h2>Every stitcher follows the same path.</h2>
+      </div>
+
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">Step One</div>
+          <h3 class="step-title">The Doodle Pad</h3>
+          <p>New stitchers start with a mesh practice pad, getting comfortable with the feel of canvas and thread.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">Step Two</div>
+          <h3 class="step-title">The Continental Stitch</h3>
+          <p>They learn the fundamental stitch of needlepoint — the building block for everything that follows.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">Step Three</div>
+          <h3 class="step-title">First Project</h3>
+          <p>An eyeglasses case cover, personalized with their name, initials, or chosen colors.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">Step Four</div>
+          <h3 class="step-title">Keep Going</h3>
+          <p>Stitchers bring materials back to their living quarters and continue working throughout the week.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =================== DIVIDER =================== -->
+  <div class="stitch-divider" aria-hidden="true">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 20" preserveAspectRatio="none">
+      <path d="M0 10 L1000 10" stroke="#1C1A17" stroke-width="1.5" stroke-dasharray="10 8" stroke-linecap="round"/>
+    </svg>
+  </div>
+
+  <!-- =================== LEGACY =================== -->
+  <section id="legacy">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="section-num">Ch. 03 — A Long Tradition</div>
+        <h2>They stitched too.</h2>
+      </div>
+
+      <div class="legacy">
+        <div class="legacy-item">
+          <h3>Mary, Queen of Scots</h3>
+          <p class="years">1569 – 1587, Imprisoned in England</p>
+          <p>
+            During nearly two decades in captivity under the custody of her cousin, Queen
+            Elizabeth I, Mary found solace in needlepointing and poured her creativity
+            into stunning pieces. Many are now displayed at the Victoria and Albert Museum.
+          </p>
+        </div>
+        <div class="legacy-item">
+          <h3>Rosey Grier</h3>
+          <p class="years">Former NFL Defensive Tackle</p>
+          <p>
+            Grier found an unexpected passion in needlepoint and authored
+            <em>Rosey Grier's Needlepoint for Men</em>, encouraging other men to embrace
+            the craft. His story is a reminder that creativity has no boundaries.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =================== GALLERY =================== -->
+  <section id="gallery">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="section-num">Ch. 04 — The Work</div>
+        <h2>What they make.</h2>
+      </div>
+
+      <!-- Gallery photos -->
+      <div class="gallery">
+        <div class="gal-tile">
+          <img src="images/needlepoint-pieces.jpg" alt="Four finished needlepoint canvases made by stitchers: a koi fish, a rooster, the Virgin of Guadalupe, and a Dallas Cowboys star." />
+        </div>
+        <div class="gal-tile">
+          <img src="images/crochet-lesson.jpg" alt="A volunteer teaching a resident the fundamentals of crochet during a class." />
+        </div>
+        <div class="gal-tile">
+          <img src="images/baby-hats.jpg" alt="Hand-crocheted baby hats and a small fox scarf, ready to donate." />
+        </div>
+        <div class="gal-tile">
+          <img src="images/beanies-donation.jpg" alt="A row of hand-knit beanies in many colors, prepared for donation." />
+        </div>
+        <div class="gal-tile">
+          <img src="images/san-quentin-aerial.jpg" alt="Aerial view of San Quentin State Prison on the shore of San Francisco Bay, with the Richmond–San Rafael Bridge in the background." />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =================== DIVIDER =================== -->
+  <div class="stitch-divider" aria-hidden="true">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 20" preserveAspectRatio="none">
+      <path d="M0 10 L1000 10" stroke="#1C1A17" stroke-width="1.5" stroke-dasharray="10 8" stroke-linecap="round"/>
+    </svg>
+  </div>
+
+  <!-- =================== HELP =================== -->
+  <section id="help">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="section-num">Ch. 05 — How You Can Help</div>
+        <h2>All materials are provided to stitchers for free. Here's how that's possible.</h2>
+      </div>
+
+      <div class="help-grid">
+        <!-- KIT 1 -->
+        <div class="card">
+          <h3>Needlepoint Kit</h3>
+          <p>Silk &amp; Ivory thread, canvas, and the blank eyeglass cases our first-time stitchers use for their very first project.</p>
+          <a href="https://www.amazon.com/hz/wishlist/dl/invite/AQICAHild4Vpadjqcz7bdgUf6Qu6-OaRt7P_FJRNNbyMlg-OQwFOy1RNm6KaywDm2IuvGLW6AAAAkTCBjgYJKoZIhvcNAQcGoIGAMH4CAQAweQYJKoZIhvcNAQcBMB4GCWCGSAFlAwQBLjARBAwKj4htA95w85XSb7sCARCATA00ZTpvG6wn0KO6bwnARqVeAvguWsACeVhIOVHU18uHNzAWeN9f2HfKyMq_DRCuC4CBEjLWoZINtkJxKfISkXFzOS40GolAOJ9HV1I?ref_=wl_share" target="_blank" rel="noopener" class="btn primary">Shop Needlepoint</a>
+        </div>
+        <!-- KIT 2 -->
+        <div class="card">
+          <h3>Embroidery Kit</h3>
+          <p>DMC and Anchor floss, pearl cotton, metallic threads, pre-printed linen, and beechwood hoops for our embroiderers.</p>
+          <a href="https://www.amazon.com/hz/wishlist/dl/invite/AQICAHild4Vpadjqcz7bdgUf6Qu6-OaRt7P_FJRNNbyMlg-OQwHNhzY3vzO72joAMghJA1XrAAAAjzCBjAYJKoZIhvcNAQcGoH8wfQIBADB4BgkqhkiG9w0BBwEwHgYJYIZIAWUDBAEuMBEEDLDTJlmAL84Yte2BGAIBEIBLqw9l-LIWrL6-vJF6hem2ITkNSKHKkLhXccg5sjGQ-i_wDJHP9h_5-8KQ-V2z_Rjone8g2-fEBE3VFcOd4iihz9ncZLDvs9sjCW2_?ref_=wl_share" target="_blank" rel="noopener" class="btn primary">Shop Embroidery</a>
+        </div>
+        <!-- KIT 3 -->
+        <div class="card">
+          <h3>Crochet &amp; Knitting Kit</h3>
+          <p>Wood, bamboo, and plastic hooks and needles, plus yarn in every color but green. Natural fibers especially welcomed.</p>
+          <a href="https://www.amazon.com/hz/wishlist/dl/invite/AQICAHild4Vpadjqcz7bdgUf6Qu6-OaRt7P_FJRNNbyMlg-OQwGye42aZqKYbtCdvljr3GPWAAAAkTCBjgYJKoZIhvcNAQcGoIGAMH4CAQAweQYJKoZIhvcNAQcBMB4GCWCGSAFlAwQBLjARBAx8GuOl30crbQyxLVgCARCATAMEwWBktnIfwv5sITe_fRbhxmQXdHO39QjVPzk1Lwi9eXktm7LL2gOKCKd1y5tnWgAqsf16Vqka8H16oaUCEGWGUkY30iE6BEPj6zU?ref_=wl_share" target="_blank" rel="noopener" class="btn primary">Shop Crochet &amp; Knitting</a>
+        </div>
+      </div>
+
+      <!-- MAIL / OTHER WAYS -->
+      <div class="mail-block">
+        <div>
+          <h3>Or mail supplies directly.</h3>
+          <p style="margin:0; color:var(--ink-soft);">
+            We can put almost anything to use. What we can't use, we'll donate to someone who can.
+          </p>
+          <address class="mail-address">
+            Friends of the San Quentin Library<br>
+            651 Eastwood Way<br>
+            Mill Valley, CA 94941
+          </address>
+          <p style="margin-top: 24px; font-size: 15px; color: var(--ink-soft);">
+            Questions? Email <a href="mailto:sqstitcherssupport@gmail.com">sqstitcherssupport@gmail.com</a>
+          </p>
+        </div>
+        <dl class="wishlist-details">
+          <dt>Needlepoint</dt>
+          <dd>Silk &amp; Ivory thread (all colors), needlepoint canvas (any size), kits of all kinds, Stitch-n-Zip blank eyeglass cases.</dd>
+          <dt>Embroidery</dt>
+          <dd>DMC and Anchor six-strand floss, DMC pearl cotton, metallic threads, pre-printed linen kits, Nurge beechwood hoops.</dd>
+          <dt>Crochet &amp; Knitting</dt>
+          <dd>Wood, bamboo, or plastic hooks and needles (any size). Yarn in all colors except green — worsted, chunky, Superwash, Aran. Natural fibers especially welcomed.</dd>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <!-- =================== FOOTER =================== -->
+  <footer>
+    <div class="wrap">
+      <div>
+        <h4>Stitchers of San Quentin</h4>
+        <p class="tagline">
+          A fabric arts program of the San Quentin Library, sponsored by the Friends of the San Quentin Prison Library.
+        </p>
+      </div>
+      <div>
+        <h4>Learn More</h4>
+        <p>
+          <a href="https://www.friendsofthesanquentinprisonlibrary.com/s-projects-side-by-side" target="_blank" rel="noopener">Friends of the Library</a><br>
+          <a href="https://www.kcneedlepoint.com/apps/giftregistry/registry/306973" target="_blank" rel="noopener">KC Needlepoint Wish List</a><br>
+          <a href="https://fnd.us/82cqEa?ref=sh_8ETmYb" target="_blank" rel="noopener">Donate on FundRazr</a>
+        </p>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <p>
+          <a href="mailto:sqstitcherssupport@gmail.com">sqstitcherssupport@gmail.com</a>
+        </p>
+      </div>
+    </div>
+    <div class="colophon">
+      <span>© 2026 Stitchers of San Quentin</span>
+      <span>Built with care by Hank &amp; Carter</span>
+    </div>
+  </footer>
+
+</body>
+</html>
